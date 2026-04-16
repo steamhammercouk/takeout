@@ -1,0 +1,60 @@
+---
+config:
+  theme: redux-dark-color
+  layout: dagre
+  look: handDrawn
+id: 4903bd92-7cb5-4e41-af94-07b1ca3d4d77
+---
+erDiagram
+	direction LR
+	CUSTOMER {
+		uuid customer_id PK "FK references auth.users(id)"  
+		string email UK ""  
+		string first_name  ""  
+		string last_name  ""  
+		string address_1  ""  
+		string address_2  ""  
+		string city  ""  
+		string postcode  ""  
+		string phone  ""
+	}
+
+	ORDER {
+		int order_id PK ""  
+		int customer_id FK ""  
+		datetime order_date  ""  
+		string status  ""  
+		decimal total_amount  ""   
+	}
+
+	ORDER_LINE_ITEM {
+		int line_item_id PK ""  
+		int order_id FK ""  
+		int product_id FK ""  
+		int quantity  ""  
+		decimal unit_price  ""  
+		decimal subtotal  ""  
+	}
+
+	PRODUCT {
+		int product_id PK ""  
+		string name UK ""  
+		string description  ""  
+		string allergens  ""  
+		decimal price  ""  
+		int stock_quantity  ""  
+		string category  ""  
+		datetime created_at  ""  
+	}
+
+	BASKET {
+		uuid customer_id FK ""  
+		int product_id FK ""  
+		int quantity  ""  
+	}
+
+	CUSTOMER||--o{ORDER:"places"
+	ORDER||--|{ORDER_LINE_ITEM:"contains"
+	PRODUCT||--o{ORDER_LINE_ITEM:"is in"
+	CUSTOMER||--o{BASKET:"adds to"
+	BASKET}o--||PRODUCT:"contains"
